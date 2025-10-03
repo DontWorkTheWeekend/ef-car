@@ -2,7 +2,9 @@
 
 Part of the [Don't Work The Weekend](https://www.youtube.com/@DontWorkTheWeekend) YouTube channel.
 
-**Watch the video:** https://youtu.be/FAMnT50hWVI
+**Watch the video:** https://youtu.be/RMUAzvrbrPc
+
+**Code**: See [dotnet](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet) directory
 
 ## Overview
 
@@ -10,15 +12,12 @@ This video covers scaffolding a .NET Aspire application with Entity Framework Co
 
 ## Topics Covered
 
-- Setting up .NET Aspire
-- Configuring Entity Framework Core
-- Integrating PostgreSQL
-- Project structure and scaffolding
+- Scaffolding .NET Aspire and Entity Framework Core + PostgreSQL
+- Project structure
+- Configuring `Program.cs` entry points
+- Initial migration
+- Wiring Aspire for local dev
 
-## Running the Project
+---
 
-[Instructions to be added]
-
-## Resources
-
-- [Back to main README](https://github.com/DontWorkTheWeekend/ef-car)
+[Back to main README](https://github.com/DontWorkTheWeekend/ef-car)
