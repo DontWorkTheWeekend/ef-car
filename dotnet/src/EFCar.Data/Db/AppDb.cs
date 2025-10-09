@@ -1,48 +1,42 @@
 using Microsoft.EntityFrameworkCore;
-using EFCar.Data.Models;
+using EFCar.Data.Models.Part;
+using EFCar.Data.Models.Vehicle;
 
 namespace EFCar.Data.Db;
 
-public class AppDb : DbContext
+public class AppDb(DbContextOptions<AppDb> options) : DbContext(options)
 {
-    public AppDb(DbContextOptions<AppDb> options) : base(options)
-    {
-    }
+    // Part
+    public required DbSet<PartModel> Parts { get; set; }
 
-    public DbSet<VehicleMakeModel> VehicleMakes { get; set; } = null!;
-    public DbSet<VehicleModelModel> VehicleModels { get; set; } = null!;
+    // Vehicle
+    public required DbSet<VehicleMakeModel> VehicleMakes { get; set; }
+
+    public required DbSet<VehicleModelModel> VehicleModels { get; set; }
+
+    public required DbSet<VehicleGenerationModel> VehicleGenerations { get; set; }
+
+    public required DbSet<VehicleGenerationPartModel> VehicleGenerationParts { get; set; }
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+    {
+        // convert all enums to strings
+        configurationBuilder
+            .Properties<Enum>()
+            .HaveConversion<string>();
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<VehicleMakeModel>(entity =>
-        {
-            entity.ToTable("VehicleMakes");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Country).HasMaxLength(50);
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
+        // Part
+        PartModel.OnModelCreating(modelBuilder);
 
-            entity.HasMany(e => e.VehicleModels)
-                .WithOne(e => e.VehicleMake)
-                .HasForeignKey(e => e.VehicleMakeId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasIndex(e => e.Name);
-        });
-
-        modelBuilder.Entity<VehicleModelModel>(entity =>
-        {
-            entity.ToTable("VehicleModels");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Type).HasMaxLength(50);
-            entity.Property(e => e.EngineType).HasMaxLength(50);
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");
-
-            entity.HasIndex(e => e.Name);
-            entity.HasIndex(e => e.VehicleMakeId);
-        });
+        // Vehicle
+        VehicleMakeModel.OnModelCreating(modelBuilder);
+        VehicleModelModel.OnModelCreating(modelBuilder);
+        VehicleGenerationModel.OnModelCreating(modelBuilder);
+        VehicleGenerationPartModel.OnModelCreating(modelBuilder);
     }
 }
