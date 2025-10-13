@@ -1,10 +1,25 @@
-# Don't Work The Weekend
+# Video 2: How to Build Entity Framework Models
 
-Code repository for the [Don't Work The Weekend](https://www.youtube.com/@DontWorkTheWeekend) YouTube channel.
+Learn best practices for building Entity Framework Core models.
 
-## Videos
+**Watch the video:** https://youtu.be/L5deFu8jG0I
 
-| # | Title | Branch | Video |
-|---|-------|--------|-------|
-| 1 | Scaffolding a .NET Aspire App with EF Postgres | [001-scaffolding](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding) | [Watch](https://youtu.be/RMUAzvrbrPc) |
-| 2 | How to Build Entity Framework Models | [002-modeling](https://github.com/DontWorkTheWeekend/ef-car/tree/002-modeling) | [Watch](https://youtu.be/L5deFu8jG0I) |
+Part of the [Don't Work The Weekend](https://www.youtube.com/@DontWorkTheWeekend) YouTube channel.
+
+## Key Code
+
+- [Models](https://github.com/DontWorkTheWeekend/ef-car/tree/002-modeling/dotnet/src/EFCar.Data/Models)
+- [DbContext](https://github.com/DontWorkTheWeekend/ef-car/blob/002-modeling/dotnet/src/EFCar.Data/Db/AppDb.cs)
+- [Data Seeding Script](https://github.com/DontWorkTheWeekend/ef-car/blob/002-modeling/dotnet/src/EFCar.ApiService/SeedData.cs)
+
+## Topics Covered
+
+- Clean class structure for EF Core models
+- Database Context conventions
+- Table Per Hierarchy (TPH) setup
+- FluentAPI OnModelCreating methods
+- Navigation Property accessors
+
+---
+
+[Back to main README](https://github.com/DontWorkTheWeekend/ef-car)
