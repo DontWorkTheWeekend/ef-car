@@ -1,14 +1,17 @@
 # Video 1: Scaffolding a .NET Aspire App with EF Postgres
 
-Part of the [Don't Work The Weekend](https://www.youtube.com/@DontWorkTheWeekend) YouTube channel.
+Covers scaffolding a .NET Aspire application with Entity Framework Core and PostgreSQL.
 
 **Watch the video:** https://youtu.be/RMUAzvrbrPc
 
-**Code**: See [dotnet](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet) directory
+Part of the [Don't Work The Weekend](https://www.youtube.com/@DontWorkTheWeekend) YouTube channel.
 
-## Overview
+## Key Code
 
-This video covers scaffolding a .NET Aspire application with Entity Framework Core and PostgreSQL.
+- [dotnet directory](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet/)
+- [ApiService project](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet/src/EFCar.ApiService)
+- [AppHost project](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet/src/EFCar.AppHost)
+- [Data project](https://github.com/DontWorkTheWeekend/ef-car/tree/001-scaffolding/dotnet/src/EFCar.Data)
 
 ## Topics Covered
 
