@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EFCar.ApiService/EFCar.ApiService.csproj" />
+    <Project Path="src/EFCar.AppHost/EFCar.AppHost.csproj" />
+    <Project Path="src/EFCar.Data/EFCar.Data.csproj" />
+    <Project Path="src/EFCar.ServiceDefaults/EFCar.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>
